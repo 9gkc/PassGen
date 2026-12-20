@@ -1,49 +1,65 @@
-# Password Generator With Options 🔐
+# PassGen — Secure Password Generator
 
-> **Live demo:** [Open PassGen in your browser](https://9gkc.github.io/PassGen/)
+[![Live Demo](https://img.shields.io/badge/Live-Demo-0f766e?style=flat-square)](https://9gkc.github.io/PassGen/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](LICENSE)
+[![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/HTML)
+[![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=111827)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
+
+> **Live demo:** [https://9gkc.github.io/PassGen/](https://9gkc.github.io/PassGen/)
+
+## Overview
+
+PassGen is a privacy-first password generator built with vanilla HTML, CSS, and JavaScript. It creates passwords locally using the Web Crypto API, supports configurable character groups, estimates strength, and keeps history disabled by default.
 
 ## Interface preview
 
 ![PassGen live interface showing the length and character-set controls, a generated demonstration value, and local-history protections](docs/images/passgen-live-preview.webp)
 
-**[Open PassGen](https://9gkc.github.io/PassGen/)**. The interface runs locally in the browser and history is disabled by default. Treat every generated value as sensitive: do not share it, do not reuse it, and save it only in the intended account or a trusted password manager.
+**[Open PassGen](https://9gkc.github.io/PassGen/)**. Treat every generated value as sensitive: do not share it, do not reuse it, and save it only in the intended account or a trusted password manager.
 
-<div align="center">
-  <img src="https://img.shields.io/github/last-commit/9gkc/PassGen?style=for-the-badge&label=Last%20Update&color=58A6FF" alt="Last Update">
-  <img src="https://img.shields.io/github/stars/9gkc/PassGen?style=for-the-badge&color=58A6FF" alt="GitHub Stars">
-  <img src="https://img.shields.io/github/forks/9gkc/PassGen?style=for-the-badge&color=58A6FF" alt="GitHub Forks">
-</div>
+## Features
 
+- **Customizable length** — generate passwords from 8 to 64 characters.
+- **Secure randomness** — uses `crypto.getRandomValues()` instead of `Math.random()`.
+- **Character options** — optionally include numbers (0–9) and special characters.
+- **Strength estimate** — shows a strength indicator for the generated password.
+- **Keyboard support** — press Enter to generate a new password.
+- **One-click copy** — copy the value through the Clipboard API when browser permissions allow.
+- **Privacy-first history** — local history is opt-in, limited to 10 values, and cleared when disabled.
+- **Responsive design** — works on desktop and mobile layouts.
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/HTML)
-[![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/CSS)
-[![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
+## Tech stack
 
-## Overview ✨
+- HTML5, CSS3, and JavaScript (ES6+)
+- Web Crypto API and Clipboard API
+- Browser `localStorage` for optional history
+- GitHub Pages deployment via GitHub Actions
 
-This is a browser-based **Password Generator with Options** built using vanilla HTML, CSS, and JavaScript. It creates passwords locally with the Web Crypto API, supports configurable character groups, and keeps password history disabled by default to reduce exposure of sensitive values.
+## Run locally
 
-## Features 🌟
+```bash
+git clone https://github.com/9gkc/PassGen.git
+cd PassGen
+python3 -m http.server 8000
+```
 
-*   **Customizable Length**: Generate passwords from 8 to 64 characters long.
-*   **Secure Randomness**: Uses `crypto.getRandomValues()` rather than `Math.random()`.
-*   **Include Numbers**: Option to include numeric characters (0-9).
-*   **Include Special Characters**: Option to include special symbols.
-*   **One-click Copy**: Copy a generated password through the Clipboard API when permitted.
-*   **Privacy-first History**: Local history is opt-in, limited to 10 values, and cleared when disabled.
-*   **Responsive Design**: A clean and intuitive user interface that works well on various screen sizes.
+Then open `http://localhost:8000` (or use HTTPS) so Web Crypto and Clipboard APIs work reliably. No build step or dependency installation is required.
 
-## How to Run Locally 💻
+## Security guidance
 
-Follow these simple steps to get the Password Generator up and running on your local machine:
+- Keep history disabled unless you explicitly accept the risk of storing generated passwords in this browser.
+- Never reuse a generated password across important accounts.
+- Generated passwords never leave the browser and are not sent over the network.
+- For production credentials, prefer a dedicated password manager.
 
-1.  **Clone the Repository**:
-    ```bash
-    git clone https://github.com/9gkc/PassGen.git
-    cd PassGen
-    ```
-2.  **Serve `index.html` over HTTPS or localhost** so the Web Crypto and Clipboard APIs can work reliably. No build process is required.
-3.  **Keep history disabled** unless you explicitly accept the risk of storing generated passwords in this browser. Never reuse a generated password across important accounts.
+## Contributing and security
 
-Generate strong passwords locally and handle them as sensitive data.
+Read [CONTRIBUTING.md](CONTRIBUTING.md) before contributing, and follow [SECURITY.md](SECURITY.md) for private vulnerability reports.
+
+## License
+
+Licensed under the [MIT License](LICENSE).
+
+## Contact
+
+Ali Al-Karrar — [LinkedIn](https://linkedin.com/in/9gkc) · [Email](mailto:alkarara70cys@gmail.com)
